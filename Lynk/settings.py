@@ -10,7 +10,11 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/4.1/ref/settings/
 """
 
+import os
 from pathlib import Path
+
+from django.core.exceptions import ImproperlyConfigured
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -18,13 +22,17 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/4.1/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'iygugbnhhjjjteeekkeoinstrjtg#@#$*^$#851975$#$2691095'
+# Local development works with no configuration. In production set:
+#   LYNK_DEBUG=0, LYNK_SECRET_KEY=<random string>, LYNK_ALLOWED_HOSTS=example.org
+DEBUG = os.environ.get('LYNK_DEBUG', '1') == '1'
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+SECRET_KEY = os.environ.get('LYNK_SECRET_KEY', '')
+if not SECRET_KEY:
+    if not DEBUG:
+        raise ImproperlyConfigured('Set LYNK_SECRET_KEY when LYNK_DEBUG=0.')
+    SECRET_KEY = 'local-development-only-not-a-secret'
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [h.strip() for h in os.environ.get('LYNK_ALLOWED_HOSTS', '').split(',') if h.strip()]
 
 
 # Application definition
@@ -41,7 +49,7 @@ INSTALLED_APPS = [
     'landing',
 
     'crispy_forms',
-    'crispy_bootstrap4', 
+    'crispy_bootstrap4',
     'allauth',
     'allauth.account',
     'allauth.socialaccount',
@@ -54,7 +62,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'django.contrib.sites',
-
+    'django.contrib.humanize',
 ]
 
 SITE_ID = 1
@@ -64,8 +72,8 @@ MIDDLEWARE = [
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
-    'allauth.account.middleware.AccountMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'allauth.account.middleware.AccountMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
@@ -141,7 +149,7 @@ STATICFILES_DIRS=[
 ]
 STATIC_ROOT= BASE_DIR / 'staticfiles'
 
-STATIC_URL = 'static/' 
+STATIC_URL = '/static/'
 MEDIA_ROOT= BASE_DIR / 'media'
 MEDIA_URL='/media/'
 
@@ -149,12 +157,16 @@ MEDIA_URL='/media/'
 # https://docs.djangoproject.com/en/4.1/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
 CRISPY_TEMPLATE_PACK = 'bootstrap4'
-CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap4"
+CRISPY_ALLOWED_TEMPLATE_PACKS = 'bootstrap4'
 
+LOGIN_URL = 'account_login'
 LOGIN_REDIRECT_URL = 'feed-page'
+ACCOUNT_LOGOUT_REDIRECT_URL = 'index'
 
-ACCOUNT_EMAIL_REQUIRED = True
+ACCOUNT_LOGIN_METHODS = {'username', 'email'}
+ACCOUNT_SIGNUP_FIELDS = ['email*', 'username*', 'password1*', 'password2*']
+
+# Emails are printed to the terminal running the server.
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
-
-

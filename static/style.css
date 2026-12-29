@@ -1,53 +1,208 @@
+:root {
+    --lynk-gradient: linear-gradient(-54deg, purple, rgb(9, 0, 135));
+    --lynk-line: #e4d8ea;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #fbf9fc;
+    font-family: Roboto, sans-serif;
+}
+
+main {
+    flex: 1;
+    padding-top: 2rem;
+    padding-bottom: 4rem;
+}
+
+h1,
+h2,
+h3 {
+    font-family: 'Abril Fatface', serif;
+    color: rgb(9, 0, 135);
+}
+
+main a:not(.btn) {
+    color: purple;
+}
+
+:focus-visible {
+    outline: 3px solid plum;
+    outline-offset: 2px;
+}
+
+
 /*My default Button*/
 
-#b1 {
+.b1,
+.account-page form button {
+    display: inline-block;
     border: 0.123em plum solid;
     padding: 8px 30px;
     background: linear-gradient(-54deg, purple, rgb(3, 3, 160));
     border-radius: 15px;
     color: whitesmoke;
     box-shadow: 3.5px 3.5px purple;
-    transition: 0.5s;
+    transition: 0.3s;
 }
 
-#b1:hover {
+.b1:hover,
+.account-page form button:hover {
+    color: white;
     opacity: 0.84;
 }
 
-#b1:active {
+.b1:active {
     box-shadow: -1px -1px blue;
-    transition: 0.5s;
-    background-color: blue;
-    color: gray;
-    opacity: 0.8;
+    transform: translate(2px, 2px);
+}
+
+.b1-small {
+    padding: 3px 16px;
+    border-radius: 12px;
+    box-shadow: 2px 2px purple;
+}
+
+.b1-danger,
+.account-page form .b1-danger {
+    background: linear-gradient(-54deg, #8a0f2e, #c2274b);
+    border-color: pink;
+    box-shadow: 3.5px 3.5px #8a0f2e;
 }
 
 
 /*Posts formatting*/
 
-.postauthor {
-    text-decoration: none;
-    color: navy;
+.post-card,
+.comment-form,
+.profile_card,
+.member-card,
+.suggestions,
+.account-page {
+    background: white;
+    border: 1px solid var(--lynk-line);
+    border-radius: 15px;
 }
 
-.postauthor:hover {
-    color: purple
+.post-card {
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    transition: box-shadow 0.3s;
+}
+
+.post-card:hover {
+    box-shadow: 4px 4px var(--lynk-line);
+}
+
+main a.postauthor:not(.btn) {
+    text-decoration: none;
+    color: navy;
+    overflow-wrap: anywhere;
+}
+
+main a.postauthor:not(.btn):hover {
+    color: purple;
 }
 
 .postdate {
-    text-decoration: none;
-    color: gray;
-    font-weight: 450;
+    color: #6b6472;
     font-size: small;
     padding-left: 5px;
     font-style: italic;
 }
 
 .postbody {
-    text-decoration: none;
+    margin: 0.9rem 0;
     color: rgb(62, 60, 60);
-    font-family: 'Abril Fat-face';
+    font-size: 1.1rem;
+    overflow-wrap: anywhere;
 }
+
+.postbody p:last-child {
+    margin: 0;
+}
+
+.react {
+    display: inline-block;
+    padding: 5px 12px;
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+    color: #55505c;
+    text-decoration: none;
+}
+
+main a.react:not(.btn) {
+    color: #55505c;
+}
+
+.react:hover {
+    background: #f4ebf7;
+}
+
+.react.on {
+    color: purple;
+    font-weight: 500;
+}
+
+.own-links {
+    margin-left: auto;
+    display: flex;
+    gap: 1rem;
+}
+
+.empty {
+    text-align: center;
+    color: #55505c;
+    padding: 2rem 0;
+}
+
+.pages {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+
+/*Member photos*/
+
+.avatar {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    margin-right: 0.7rem;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--lynk-gradient);
+    color: white;
+    font-weight: 500;
+}
+
+.avatar.small {
+    width: 34px;
+    height: 34px;
+    font-size: 0.8rem;
+}
+
+.avatar.large {
+    width: 110px;
+    height: 110px;
+    margin: 0 auto;
+    font-size: 2.4rem;
+    border: 4px solid plum;
+}
+
+.avatar.c1 { background: linear-gradient(-54deg, #b0307f, purple); }
+.avatar.c2 { background: linear-gradient(-54deg, #0b5c8f, rgb(9, 0, 135)); }
+.avatar.c3 { background: linear-gradient(-54deg, #a8324e, #5a0f6b); }
+.avatar.c4 { background: linear-gradient(-54deg, #7d33c2, #3a1a9c); }
+.avatar.c5 { background: linear-gradient(-54deg, #146b6b, #1f2a8c); }
 
 
 /*navbar.html*/
@@ -58,39 +213,24 @@
 }
 
 .div-navbar {
-    height: 25vh;
-    width: 100%;
-    background: linear-gradient(-54deg, purple, rgb(9, 0, 135));
+    padding: 2rem max(1.5rem, calc((100vw - 1140px) / 2));
+    background: var(--lynk-gradient);
     display: flex;
     justify-content: space-between;
-    position: relative;
-    top: 0;
+    align-items: center;
 }
 
 .logo {
-    width: 328.550px;
-    position: relative;
-    top: 6.7vh;
-    left: 7.5vh;
-}
-
-.div-navbar_title {
-    display: grid;
-    margin-left: 85vh;
-    place-items: center;
+    width: 110px;
 }
 
 .navbar_title {
     text-decoration: none;
-    transition: 0.78s;
-    animation-name: navbar_title;
-    animation-duration: 8s;
-    animation-iteration-count: infinite;
-    animation-direction: alternate-reverse;
-    font-family: playball;
-    font-size: 29.500px;
-    position: relative;
-    right: 17vh;
+    animation: navbar_title 8s infinite alternate-reverse;
+    color: whitesmoke;
+    font-family: Playball, cursive;
+    font-size: 3rem;
+    line-height: 1.2;
 }
 
 @keyframes navbar_title {
@@ -101,93 +241,366 @@
         color: pink;
     }
     45% {
-        color: palevioletred;
+        color: #f0a8c0;
     }
     70% {
-        color: rgb(125, 51, 194);
+        color: #d3b0f5;
     }
     100% {
-        color: rgba(170, 78, 223, 0.975);
+        color: plum;
     }
 }
 
 .navbar_title:hover {
     text-decoration: underline;
-    transition: 1s;
+}
+
+.lynk-nav {
+    background: white;
+    border-bottom: 1px solid var(--lynk-line);
+}
+
+.lynk-nav .nav-link:hover {
+    color: purple;
+}
+
+.lynk-nav .form-control {
+    min-width: 15rem;
 }
 
 .btn-search {
     border: none;
     background-color: transparent;
-    box-shadow: none;
+    padding: 0 0.9rem;
+    color: purple;
+}
+
+.account-toggle {
+    display: flex;
+    align-items: center;
+    border: none;
+    background: transparent;
+    padding: 0 0 0 1rem;
+}
+
+.account-toggle .avatar {
+    margin-right: 0.2rem;
+}
+
+.dropdown-item:active {
+    background: purple;
+}
+
+.alert-lynk:not(.alert-danger) {
+    background: #f4ebf7;
+    color: #4d0a5c;
+}
+
+.footer {
+    padding: 1.5rem;
+    background: var(--lynk-gradient);
+    color: whitesmoke;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+
+/*index.html*/
+
+.intro {
+    text-align: center;
+    padding: 2rem 0 3.5rem;
+}
+
+.intro h1 {
+    font-size: clamp(2.4rem, 6vw, 4rem);
+}
+
+.intro .lead {
+    max-width: 38rem;
+    margin: 0 auto 1.75rem;
+}
+
+.purposes p {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    height: 100%;
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.purposes i {
+    width: 2.5rem;
+    color: purple;
+    font-size: 1.8rem;
+    text-align: center;
+}
+
+.noted {
+    margin: 3.5rem 0;
+    padding: 2.5rem;
+    border-radius: 15px;
+    background: var(--lynk-gradient);
+    color: whitesmoke;
+}
+
+.noted h3 {
+    color: white;
+    margin-bottom: 1.5rem;
+}
+
+.noted ol {
+    columns: 2;
+    column-gap: 3rem;
+    margin: 0;
+}
+
+.noted li {
+    break-inside: avoid;
+    padding: 0.4rem 0 0.4rem 0.4rem;
+}
+
+.noted b {
+    display: block;
+    font-weight: 500;
+    color: white;
+}
+
+.testimonials {
+    max-width: 46rem;
+    margin: 0 auto;
+}
+
+.testimonials figure {
+    margin: 0 0 2.5rem;
+}
+
+.testimonials h5 {
+    margin: 0;
+    color: navy;
+}
+
+.testimonials .postdate {
+    padding: 0;
+}
+
+.testimonials blockquote {
+    margin: 0.75rem 0 0;
+    font-size: 1.1rem;
+    line-height: 1.65;
 }
 
 
 /*profile.html*/
 
-.profile_info_asked {
-    display: inline;
-}
-
-.profile_info_given {
-    display: inline;
+.profile_card {
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
 }
 
 .profile_username {
-    font-family: 'Abril Fatface';
-    margin-top: 3vh;
-    font-size: 6vh;
+    margin: 1rem 0 0.25rem;
+    font-size: 2.6rem;
+    overflow-wrap: anywhere;
+}
+
+.profile_username a {
+    font-size: 1.3rem;
+}
+
+.followers a {
+    margin: 0 0.75rem;
+}
+
+.profile_info {
+    margin-top: 1.75rem;
+    text-align: left;
+}
+
+.profile_div {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    gap: 1rem;
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--lynk-line);
+}
+
+.profile_div p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.profile_info_asked {
+    color: #6b6472;
+}
+
+
+/*search.html*/
+
+.member-card {
+    display: flex;
+    height: 100%;
+    padding: 1.25rem;
+}
+
+.member-card p {
+    margin: 0;
+}
+
+.member-card .postdate {
+    padding: 0;
 }
 
 
 /*forms.py - PostForm()*/
 
 .class-postform {
-    box-shadow: 6px 7px gray;
+    border-radius: 12px;
+    box-shadow: 5px 5px var(--lynk-line);
 }
 
- ::placeholder {
-    font-weight: 100;
-    padding-left: 10px;
+.form-control:focus,
+.form-select:focus {
+    border-color: purple;
+    box-shadow: 0 0 0 3px #ead6f0;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.invalid-feedback {
+    display: block;
+}
+
+::placeholder {
+    font-weight: 300;
 }
 
 
 /*feed.html*/
 
+.feed,
+.account-page {
+    max-width: 44rem;
+}
+
 .div-feed_heading {
-    display: grid;
-    justify-content: center;
-    margin-bottom: 4.5vh;
-    font-family: 'Abril Fat-face'
+    text-align: center;
+    margin-bottom: 1.5rem;
 }
 
 .div-addpost_line {
-    display: flex;
-    justify-content: center;
+    text-align: center;
 }
 
 .addpost_line {
-    color: gray;
-    font-size: 3.56vh;
+    color: #6b6472;
+    font-size: 1.5rem;
     font-weight: 300;
-}
-
-.div-postform {
-    display: flex;
-    justify-content: center;
+    margin-bottom: 0.75rem;
 }
 
 .div-submit_postform {
     display: flex;
     justify-content: center;
-    margin-top: 3.5vh;
-    margin-bottom: 8vh;
+    margin: 1.5rem 0 2rem;
 }
 
 .btn-submit_postform {
-    width: 26vh;
+    width: 13rem;
 }
 
-.btn-submit_postform:hover {
-    opacity: 0.4;
+.suggestions {
+    display: grid;
+    gap: 1rem;
+    padding: 1.25rem;
+    margin-top: 2rem;
+}
+
+
+/*postinfo.html*/
+
+.comment-form {
+    padding: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+.comment {
+    padding: 1rem 0;
+    border-top: 1px solid var(--lynk-line);
+}
+
+.comment:target {
+    background: #f4ebf7;
+}
+
+.comment .postbody {
+    font-size: 1rem;
+    margin: 0.5rem 0;
+}
+
+
+/*login, signup and other account pages*/
+
+.account-page {
+    max-width: 36rem;
+    margin: 2.5rem auto;
+    padding: 2rem;
+    flex: none;
+}
+
+.account-page .buttonHolder {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.account-page .verified,
+.account-page .unverified,
+.account-page .primary {
+    margin-left: 0.4rem;
+    color: purple;
+    font-size: small;
+}
+
+.footer {
+    margin-top: auto;
+}
+
+@media (max-width: 767px) {
+    .noted {
+        padding: 1.5rem;
+    }
+    .noted ol {
+        columns: 1;
+    }
+    .div-navbar {
+        padding: 1.25rem;
+    }
+    .logo {
+        width: 80px;
+    }
+    .navbar_title {
+        font-size: 2.2rem;
+    }
+    .profile_div {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    .account-page {
+        margin: 1rem;
+        width: auto;
+        padding: 1.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
 }

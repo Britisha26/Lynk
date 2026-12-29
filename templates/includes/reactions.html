@@ -1,0 +1,8 @@
+<form method="POST" action="{{ like_url }}" data-keep-scroll>
+    {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <button class="react{% if item.liked %} on{% endif %}" type="submit" aria-pressed="{{ item.liked|yesno:'true,false' }}" aria-label="Like, {{ item.like_count }}"><i class="{{ item.liked|yesno:'fas,far' }} fa-thumbs-up"></i> {{ item.like_count }}</button>
+</form>
+<form method="POST" action="{{ dislike_url }}" data-keep-scroll>
+    {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <button class="react{% if item.disliked %} on{% endif %}" type="submit" aria-pressed="{{ item.disliked|yesno:'true,false' }}" aria-label="Dislike, {{ item.dislike_count }}"><i class="{{ item.disliked|yesno:'fas,far' }} fa-thumbs-down"></i> {{ item.dislike_count }}</button>
+</form>

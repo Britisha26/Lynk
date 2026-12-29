@@ -1,51 +1,49 @@
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Passions+Conflict&family=Playball&family=Roboto:wght@300;400&family=Smokum&display=swap" rel="stylesheet">
-
-
-<body class="body-navbar">
-    <div class="div-navbar">
-        <div>
-            <img class='logo' src="//sathyabama.cognibot.in/pluginfile.php/1/theme_klass/logo/1662716277/logo.svg" alt="Sathyabama Logo">
-        </div>
-        <div class="div-navbar_title">
-            <a class="navbar_title" href="{% url 'index' %}">Sathyabama Lynk</a>
-        </div>
+{% load static %}
+<header class="div-navbar">
+    <a href="{% url 'index' %}"><img class="logo" src="{% static 'logo.svg' %}" alt="Lynk home"></a>
+    <div class="div-navbar_title">
+        <a class="navbar_title" href="{% url 'index' %}">The Lynk</a>
     </div>
-    <!--<a {% if user.is_authenticated %}
-    href={% url 'feed-page' %}
-    {% else %}
-    href={% url 'index' %}
-    {% endif %}-->
+</header>
 
-
+<nav class="navbar navbar-expand-lg navbar-light lynk-nav" aria-label="Main">
     <div class="container">
-        <nav class="navbar navbar-expand-lg navbar-light">
-            <div class="container-fluid">
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo03" aria-controls="navbarTogglerDemo03" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-                <div class="collapse navbar-collapse" id="navbarTogglerDemo03">
-                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                    </ul>
-                    <form class="d-flex" method="GET" action="{% url 'profile-search' %}">
-                        <div class="input-group">
-                            <span class="input-group-text" id="basic-addon1">@</span>
-                            <input type="text" name='query' value="{{ request.GET.query }}" class="form-control" placeholder="Username" aria-label="Username" aria-describedby="basic-addon1">
-                            <button class="btn-search" type="submit"><i class="fas fa-search"></i></button>
-                        </div>
-                    </form>
-
-                    {% if user.is_authenticated %}
-                    <div class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle text-dark" data-bs-toggle="dropdown" role="buton" aria-expanded="false"><i class="fas fa-user"></i></a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="{% url 'profile' user.profile.pk %}">Profile</a></li>
-                            <li><a class="dropdown-item" href="{% url 'account_logout' %}">Sign Out</a></li>
-                        </ul>
-                    </div>
-                    {% endif %}
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo03" aria-controls="navbarTogglerDemo03" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarTogglerDemo03">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="{% url 'index' %}">Home</a></li>
+                {% if user.is_authenticated %}
+                <li class="nav-item"><a class="nav-link" href="{% url 'feed-page' %}">Lynk Feed</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'followers-feed' user.pk %}">Your Feed</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'profile-search' %}">Members</a></li>
+                {% else %}
+                <li class="nav-item"><a class="nav-link" href="{% url 'account_login' %}">Login</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'account_signup' %}">Register</a></li>
+                {% endif %}
+            </ul>
+            <form class="d-flex" method="GET" action="{% url 'profile-search' %}" role="search">
+                <div class="input-group">
+                    <span class="input-group-text" id="basic-addon1">@</span>
+                    <input type="search" name="query" value="{{ request.GET.query }}" class="form-control" placeholder="Name, batch or country" aria-label="Search members" aria-describedby="basic-addon1">
+                    <button class="btn-search" type="submit" aria-label="Search"><i class="fas fa-search"></i></button>
                 </div>
+            </form>
+
+            {% if user.is_authenticated %}
+            <div class="nav-item dropdown">
+                <button class="nav-link dropdown-toggle account-toggle" data-bs-toggle="dropdown" type="button" aria-expanded="false" aria-label="Your account">{% include 'includes/avatar.html' with member=user.profile size='small' %}</button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item" href="{% url 'profile' user.profile.pk %}">Profile</a></li>
+                    <li><a class="dropdown-item" href="{% url 'profile-edit' user.profile.pk %}">Edit Profile</a></li>
+                    <li><a class="dropdown-item" href="{% url 'account_email' %}">Email Addresses</a></li>
+                    <li><a class="dropdown-item" href="{% url 'account_change_password' %}">Change Password</a></li>
+                    {% if user.is_staff %}<li><a class="dropdown-item" href="{% url 'admin:index' %}">Site Admin</a></li>{% endif %}
+                    <li><a class="dropdown-item" href="{% url 'account_logout' %}">Sign Out</a></li>
+                </ul>
             </div>
-        </nav>
+            {% endif %}
+        </div>
     </div>
+</nav>

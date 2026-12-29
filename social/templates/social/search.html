@@ -1,19 +1,27 @@
-{% extends 'landing/base.html' %} {% block content%}
-<div>
-    <a href="{% url 'feed-page' %}">Back to Feed</a> </div>
-<div>
-    {% for p in profile_list %}
-    <div>
-        <p>
-            <a href="{% url 'profile' p.pk %}" class="postauthor">
-                @{{ p.user }}
-            </a>
-        </p>
-        {% if p.location %}
-        <p>{{ p.location }}</p>
-        {% endif %}
-        <p>Followers: {{ p.followers.all.count }}</p>
+{% extends 'landing/base.html' %} {% block head_title %}{{ title }}{% endblock %} {% block content %}
+<p>{% if profile %}<a href="{% url 'profile' profile.pk %}">Back to Profile</a>{% else %}<a href="{% url 'feed-page' %}">Back to Feed</a>{% endif %}</p>
+
+<div class="div-feed_heading">
+    <h1>{{ title }}</h1>
+</div>
+
+<div class="row g-3">
+    {% for p in page_obj %}
+    <div class="col-lg-4 col-md-6">
+        <div class="member-card">
+            {% include 'includes/avatar.html' with member=p %}
+            <div>
+                <a href="{% url 'profile' p.pk %}" class="postauthor"><strong>@{{ p.user }}</strong></a>
+                <p>{{ p.display_name }}</p>
+                {% if p.currentlyworking %}<p>{{ p.currentlyworking }}</p>{% endif %}
+                <p class="postdate">{{ p.location.name }}{% if p.batch %}, batch of {{ p.batch|stringformat:'d' }}{% endif %}</p>
+                <p class="postdate">Followers: {{ p.follower_count }}</p>
+            </div>
+        </div>
     </div>
+    {% empty %}
+    <p class="empty">{{ empty }}{% if query %} <a href="{% url 'profile-search' %}">Show all members</a>{% endif %}</p>
     {% endfor %}
 </div>
-{% endblock content%}
+{% include 'includes/pagination.html' %}
+{% endblock content %}

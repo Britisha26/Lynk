@@ -1,7 +1,7 @@
-{% extends 'account/base.html' %} {% load crispy_forms_tags %} {% block content %}
-<a href="{% url 'feed-page' %}">View Feed</a>
+{% extends 'account/base.html' %} {% load crispy_forms_tags %} {% block head_title %}Edit profile{% endblock %} {% block content %}
+<a href="{% url 'feed-page' %}">View Feed</a> &middot;
 <a href="{% url 'profile' object.pk %}">Back to Profile</a>
-<div class="card shadow-sm col-md-8 col-sm-12 border-bottom px-5 pt-3">
+<div class="pt-3">
     <div>
         <h1>Update your profile </h1>
     </div>
@@ -9,7 +9,7 @@
     <div>
         <form method="POST" enctype="multipart/form-data">
             {% csrf_token %} {{ form | crispy }}
-            <div><input type="submit" id="b1" value='submit'></div>
+            <div><input class="b1" type="submit" value="Save"></div>
         </form>
     </div>
 </div>

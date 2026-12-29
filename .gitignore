@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# Local data: create it with migrate + seed_demo
+*.sqlite3
+/staticfiles/
+/media/uploads/profile_pictures/*
+!/media/uploads/profile_pictures/default.png

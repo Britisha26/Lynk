@@ -1,53 +1,34 @@
-{% extends 'landing/base.html' %} {% load crispy_forms_tags %} {% block content %}
+{% extends 'landing/base.html' %} {% load crispy_forms_tags humanize %} {% block head_title %}Post by {{ post.author }}{% endblock %} {% block main_class %}feed{% endblock %} {% block content %}
 
+<p><a href="{% url 'feed-page' %}">Back to Feed</a></p>
 
-<div>
-    <a href="{% url 'feed-page' %}">Back to Feed</a>
-</div>
+{% include 'includes/post.html' with alone=True %}
 
-<div class="row justify-content-center mt-3">
-    <div class="col-md-5 col-sm-12 border-bottom">
-
-        <p>
-            <a href="{% url 'profile' post.author.profile.pk %}" class='postauthor'> <strong>@{{ post.author }}</a></strong><span class='postdate'>  {{ post.created_on }} </span> {% if request.user == post.author %}
-                <a href="{% url 'post-edit' post.pk %}" style="color: #333;"><i class='far fa-edit'></i></a>
-                <a href="{% url 'post-delete' post.pk %}" style="color: #333;"><i class='fas fa-trash'></i></a> {% endif %}</p>
-
-        <p class='postbody'>{{ post.body }}</p>
-
-        <div class="d-flex flex-row">
-            <form method="POST" action="{% url 'like' post.pk %}">
-                {% csrf_token %}
-                <input type="hidden" name="next" value="{{ request.path }}">
-                <button style="background-color: transparent; border: none; box-shadow: none;" type="submit">
-                <i class="far fa-thumbs-up"> <span>{{ post.likes.all.count }}</span></i>
-            </button>
-            </form>
-
-            <form method="POST" action="{% url 'dislike' post.pk %}">
-                {% csrf_token %}
-                <input type="hidden" name="next" value="{{ request.path }}">
-                <button style="background-color: transparent; border: none; box-shadow: none;" type="submit">
-                <i class="far fa-thumbs-down"> <span>{{ post.dislikes.all.count }}</span></i>
-            </button>
-            </form>
-        </div>
-    </div>
-</div>
-</div>
-
-<div>
+<div class="comment-form">
     <form method="POST">
         {% csrf_token %} {{ form | crispy }}
-        <div><input type="submit" id="b1" value='submit'></div>
+        <div class="text-end"><input type="submit" class="b1" value="Submit"></div>
     </form>
 </div>
-{% for c in comments %}
-<div>
-    <p><strong><a href="{% url 'profile' c.author.profile.pk %}" class="postauthor"> @{{ c.author }}</a></strong> <span class="postdate">{{ c.created_on }}</span></p>
-    <p class="postbody">{{ c.comment }}</p>
-    {% if request.user == c.author %}
-    <a href="{% url 'comment-edit' post.pk c.pk %}" style="color: #333;"><i class='far fa-edit'></i></a>
-    <a href="{% url 'comment-delete' post.pk c.pk %}" style="color: #333;"><i class='fas fa-trash'></i></a> {% endif %}
-</div>
-{% endfor %} {% endblock content %}
+
+<section id="comments">
+    <h5>{{ post.comment_count }} comment{{ post.comment_count|pluralize }}</h5>
+    {% for c in comments %}
+    <div class="comment" id="comment-{{ c.pk }}">
+        <div class="d-flex align-items-center">
+            {% include 'includes/avatar.html' with member=c.author.profile size='small' %}
+            <p class="mb-0"><strong><a href="{% url 'profile' c.author.profile.pk %}" class="postauthor">@{{ c.author }}</a></strong> <span class="postdate" title="{{ c.created_on }}">{{ c.created_on|naturaltime }}</span></p>
+            {% if user == c.author %}<div class="own-links">
+                <a href="{% url 'comment-edit' post.pk c.pk %}" aria-label="Edit comment"><i class="far fa-edit"></i></a>
+                <a href="{% url 'comment-delete' post.pk c.pk %}" aria-label="Delete comment"><i class="fas fa-trash"></i></a>
+            </div>{% endif %}
+        </div>
+        <div class="postbody">{{ c.comment|linebreaks }}</div>
+        <div class="d-flex flex-row">
+            {% url 'comment-like' post.pk c.pk as like_url %}{% url 'comment-dislike' post.pk c.pk as dislike_url %}
+            {% include 'includes/reactions.html' with item=c %}
+        </div>
+    </div>
+    {% endfor %}
+</section>
+{% endblock content %}

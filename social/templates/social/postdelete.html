@@ -1,25 +1,25 @@
-{% extends 'landing/base.html' %} {% block content %}
+{% extends 'landing/base.html' %} {% block head_title %}Delete post{% endblock %} {% block main_class %}account-page{% endblock %} {% block content %}
 
 <div>
-    <a href="{% url 'feed-page' %}">Back to Feed</a>
+    <a href="{% url 'post-info' object.pk %}">Back to Post</a>
 </div>
 
 <div>
-    <h1 class="addpost_line">Delete your post</h1>
+    <h1 >Delete your post</h1>
 </div>
 
 <div>
     <p><strong><a href="{% url 'profile' post.author.profile.pk %}" class="postauthor">@{{ post.author }}</a></strong>
         <span class="postdate">{{ post.created_on }}</span></p>
-    <p class="postbody">{{ post.body }}</p>
+    <div class="postbody">{{ post.body|linebreaks }}</div>
 </div>
 
 <div>
     <form method="POST">
         {% csrf_token %}
-        <h6>Are you sure you want to delete this post?</h6>
+        <h6>Are you sure you want to delete this post? Its comments go too, and you can't undo this.</h6>
         <div>
-            <button type="submit" id="b1">Delete</button>
+            <button class="b1 b1-danger" type="submit">Delete</button>
         </div>
     </form>
 </div>

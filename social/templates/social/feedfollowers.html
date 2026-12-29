@@ -1,4 +1,4 @@
-{% extends 'landing/base.html' %} {% load crispy_forms_tags %} {% block content %}
+{% extends 'landing/base.html' %} {% load crispy_forms_tags %} {% block head_title %}Your Feed{% endblock %} {% block main_class %}feed{% endblock %} {% block content %}
 
 <div class="div-feed_heading">
     <h1>Your Feed</h1>
@@ -9,43 +9,18 @@
 </div>
 
 <div class="div-postform">
-    <form method="POST" style="width:62vh;">
+    <form method="POST">
         {% csrf_token %} {{ form | crispy }}
         <div class="div-submit_postform">
-            <input class='btn-submit_postform' type="submit" id="b1" value='Submit'>
+            <input class="btn-submit_postform b1" type="submit" value="Submit">
         </div>
     </form>
 </div>
 
-<a href="{% url 'feed-page' %}">
-    Lynk Feed
-</a> {% for fp in followposts %}
+<p class="text-center"><a href="{% url 'feed-page' %}">Lynk Feed</a></p>
 
-<div class="row justify-content-center mt-3">
-    <div class="col-md-3 col-sm-12 border-bottom">
-        <p><strong><a href="{% url 'profile' fp.author.profile.pk %}" class='postauthor'>@{{ fp.author }}</strong></a>
-            <span class='postdate'>{{ fp.created_on }} </span></p>
-        <div class='position-relative'>
-            <p class='postbody'>{{ fp.body }}</p>
-            <a href="{% url 'post-info' fp.pk %}" class="stretched-link"></a>
-        </div>
-        <div class="d-flex flex-row">
-            <form method="POST" action="{% url 'like' fp.pk %}">
-                {% csrf_token %}
-                <input type="hidden" name="next" value="{{ request.path }}">
-                <button class="btn-search" type="submit">
-                    <i class="far fa-thumbs-up"> <span>{{ fp.likes.all.count }}</span></i>
-                </button>
-            </form>
-
-            <form method="POST" action="{% url 'dislike' fp.pk %}">
-                {% csrf_token %}
-                <input type="hidden" name="next" value="{{ request.path }}">
-                <button class="btn-search" type="submit">
-                    <i class="far fa-thumbs-down"> <span>{{ fp.dislikes.all.count }}</span></i>
-                </button>
-            </form>
-        </div>
-    </div>
-</div>
-{% endfor %} {% endblock content %}
+{% for post in page_obj %}{% include 'includes/post.html' %}{% empty %}
+<p class="empty">Nothing here yet. <a href="{% url 'profile-search' %}">Find members to follow</a> and their posts will show up here.</p>
+{% endfor %}
+{% include 'includes/pagination.html' %}
+{% endblock content %}
