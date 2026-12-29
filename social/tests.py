@@ -46,7 +46,7 @@ class LynkTests(TestCase):
                 continue
             seen.add(url)
             if url.startswith(settings.STATIC_URL):
-                self.assertTrue(finders.find(url[len(settings.STATIC_URL):]), url)
+                self.assertTrue(finders.find(url[len(settings.STATIC_URL):].split('?')[0]), url)
                 continue
             response = self.client.get(url, follow=True)
             self.assertEqual(response.status_code, 200, url)
@@ -171,6 +171,9 @@ class LynkTests(TestCase):
                      'account_email_verification_sent', 'socialaccount_login_cancelled', 'socialaccount_login_error',
                      'account_reset_password_from_key_done', 'account_reauthenticate']:
             self.assertEqual(self.client.get(reverse(name), follow=True).status_code, 200, name)
+
+    def test_stylesheet_address_changes_with_the_file(self):
+        self.assertRegex(self.client.get('/').content.decode(), r'/static/style\.css\?v=\d+')
 
     def test_missing_pages_are_404(self):
         for name in ['post-info', 'profile', 'followers']:

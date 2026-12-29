@@ -245,6 +245,7 @@ main a.react:not(.btn) {
 
 .logo {
     width: 76px;
+    height: auto;
     display: block;
 }
 
