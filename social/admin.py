@@ -17,5 +17,5 @@ class CommentAdmin(admin.ModelAdmin):
 
 @admin.register(UserProfile)
 class UserProfileAdmin(admin.ModelAdmin):
-    list_display = ['display_name', 'user', 'batch', 'location']
+    list_display = ['display_name', 'user', 'location']
     search_fields = ['name', 'user__username']

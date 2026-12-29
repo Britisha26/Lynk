@@ -178,7 +178,7 @@ class CommentReaction(Reaction):
         return redirect_back(request, comment.post.get_absolute_url())
 
 
-# Members
+# People
 
 class ProfileView(LoginRequiredMixin, ListView):
     template_name = 'social/profile.html'
@@ -259,7 +259,7 @@ class Following(MemberList):
 
 
 class ProfileSearch(MemberList):
-    """Every member, or those matching ?query= by name, work, year or country."""
+    """Every member, or those matching ?query= by name, work or country."""
 
     def get_queryset(self):
         self.query = self.request.GET.get('query', '').strip().lstrip('@')
@@ -269,13 +269,11 @@ class ProfileSearch(MemberList):
             codes = [code for code, name in countries if wanted in name.lower()]
             match = (Q(user__username__icontains=self.query) | Q(name__icontains=self.query)
                      | Q(currentlyworking__icontains=self.query) | Q(location__in=codes))
-            if self.query.isdecimal() and len(self.query) == 4:
-                match |= Q(batch=int(self.query))
             found = found.filter(match)
         return found
 
     def get_context_data(self, **kwargs):
-        title = f'Results for “{self.query}”' if self.query else 'Members'
+        title = f'Results for “{self.query}”' if self.query else 'People'
         return super().get_context_data(
             title=title, query=self.query, searching=True,
-            empty='No members match that search. Try a name, employer, graduation year or country.', **kwargs)
+            empty='Nobody matches that search. Try a name, workplace or country.', **kwargs)

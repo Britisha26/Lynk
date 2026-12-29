@@ -2,7 +2,7 @@
 
 <div class="intro">
     <h1>Welcome to Lynk</h1>
-    <p class="lead">This is a social media platform where alumni and even professors can engage with each other and enhance our community</p>
+    <p class="lead">Share what's on your mind, follow people you like and join the conversation</p>
     <div class="d-flex flex-wrap justify-content-center gap-4">
         {% if user.is_authenticated %}
         <a href="{% url 'feed-page' %}" class="btn b1">View Posts</a>
@@ -16,38 +16,38 @@
 </div>
 
 <div class="purposes">
-    <p><i class="fas fa-book-open" aria-hidden="true"></i>Alumni can impart knowledge with educational posts, thereby enriching our community</p>
-    <p><i class="fas fa-user-friends" aria-hidden="true"></i>It gives alumni a podium and a chance to reconnect with their peers and mentors</p>
+    <p><i class="fas fa-comment-dots" aria-hidden="true"></i>Post your thoughts, news and questions, and see what everyone has to say</p>
+    <p><i class="fas fa-user-friends" aria-hidden="true"></i>Follow your friends, find new people and get a feed that is all yours</p>
 </div>
 
 <section class="noted">
     <h3>Some Noted Lynk include:</h3>
     <ol>
-        <li><b>Ms. Mira Okonjo</b> Product Lead, Fernway Systems</li>
-        <li><b>Mr. Elias Varga</b> Robotics Engineer, Tidemark Robotics</li>
-        <li><b>Dr. Dalia Renn</b> Professor, Harrow Lane Institute</li>
-        <li><b>Mr. Arjo Kessel</b> Wind Farm Planner, Bluebarn Energy</li>
-        <li><b>Ms. Tamsin Brook</b> Illustrator, Marrowby Studio</li>
-        <li><b>Mr. Nilo Santacruz</b> Gameplay Programmer, Lanternfish Games</li>
-        <li><b>Ms. Ines Halvorsen</b> Head of Data, Northpier Health</li>
-        <li><b>Mr. Kavi Dorrance</b> Data Analyst, Peppermill Analytics</li>
-        <li><b>Ms. Odette Marlowe</b> Founder, Saltglass Capital</li>
-        <li><b>Mr. Bram Achterberg</b> Film Director, Paper Kite Pictures</li>
+        <li><b>Mira Okonjo</b> Street food and strong opinions about it</li>
+        <li><b>Elias Varga</b> Builds small robots, breaks some of them</li>
+        <li><b>Dalia Renn</b> Night trains and long books</li>
+        <li><b>Arjo Kessel</b> Sourdough, bikes and bad weather</li>
+        <li><b>Tamsin Brook</b> Drawings of birds, mostly</li>
+        <li><b>Nilo Santacruz</b> Makes tiny games at odd hours</li>
+        <li><b>Ines Halvorsen</b> Cold water swimming, warm soup</li>
+        <li><b>Kavi Dorrance</b> New music every Friday</li>
+        <li><b>Odette Marlowe</b> Restores old radios</li>
+        <li><b>Bram Achterberg</b> Short films on a shorter budget</li>
     </ol>
 </section>
 
 <section class="testimonials">
     <figure>
-        <figcaption><h5>Ms. Mira Okonjo</h5><span class="postdate">2008-12, B.E - ECE, Product Lead, Fernway Systems</span></figcaption>
-        <blockquote>"I learnt to take responsibility for my work here, mostly by getting things wrong in front of people who wanted me to do better. The group projects taught me how to trust a team and the labs taught me how to be patient. I still use both every single day, and I am grateful for the friends who came with them."</blockquote>
+        <figcaption><h5>Mira Okonjo</h5><span class="postdate">Lagos, posts about food</span></figcaption>
+        <blockquote>"I asked where to find good pepper soup and got eleven answers and one argument. I have now eaten at nine of them. The argument is still going, and I check on it every morning."</blockquote>
     </figure>
     <figure>
-        <figcaption><h5>Ms. Ines Halvorsen</h5><span class="postdate">2004-08, BTech - IT, Head of Data, Northpier Health</span></figcaption>
-        <blockquote>"There was always a club, a talk or a project to join if you were willing to stay an extra hour. My professors gave me room to try research before I knew what research was. A guest lecture in my third year is the reason I work in health care today."</blockquote>
+        <figcaption><h5>Ines Halvorsen</h5><span class="postdate">Bergen, posts about swimming</span></figcaption>
+        <blockquote>"I posted that I was going for a swim in January and two strangers said they would come too. There are fourteen of us now. Somebody always brings soup."</blockquote>
     </figure>
     <figure>
-        <figcaption><h5>Mr. Elias Varga</h5><span class="postdate">2012-16, B.E - Mechanical, Robotics Engineer, Tidemark Robotics</span></figcaption>
-        <blockquote>"Four years went by very quickly. What stayed with me is the people: I moved to a new country and found four classmates there within a week. Two of them helped me find a flat, and one of them now sits at the desk next to mine."</blockquote>
+        <figcaption><h5>Elias Varga</h5><span class="postdate">Lisbon, posts about robots</span></figcaption>
+        <blockquote>"My robot kept falling over, so I shared a video of it. Someone I had never met spotted the loose wheel in an hour. It still falls over, but now it does it on purpose."</blockquote>
     </figure>
 </section>
 

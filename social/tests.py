@@ -55,7 +55,7 @@ class LynkTests(TestCase):
         return seen
 
     def test_every_link_works_signed_in(self):
-        self.assertGreater(len(self.crawl('/')), 60)
+        self.assertGreater(len(self.crawl('/')), 45)
 
     def test_every_link_works_signed_out(self):
         self.client.logout()
@@ -142,7 +142,6 @@ class LynkTests(TestCase):
         self.assertEqual(names('varga'), {'elias'})
         self.assertEqual(names('@mira'), {'mira'})
         self.assertEqual(names('Portugal'), {'elias'})
-        self.assertEqual(names('2012'), {'mira'})
         self.assertEqual(names('northpier'), {'ines'})
         self.assertEqual(names('zzz'), set())
         self.assertEqual(len(names('')), 8)
@@ -151,7 +150,7 @@ class LynkTests(TestCase):
         media = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, media, ignore_errors=True)
         url = reverse('profile-edit', args=[self.mira.pk])
-        data = {'name': 'Mira Okonjo', 'location': 'NG', 'batch': 2012, 'birthday': '1990-04-12'}
+        data = {'name': 'Mira Okonjo', 'location': 'NG', 'birthday': '1990-04-12'}
         with override_settings(MEDIA_ROOT=media):
             self.assertRedirects(self.client.post(url, {**data, 'picture': png()}), self.mira.profile.get_absolute_url())
             profile = type(self.mira.profile).objects.get(pk=self.mira.pk)
@@ -163,7 +162,6 @@ class LynkTests(TestCase):
             self.assertEqual(profile.photo_url, '')
             bad = SimpleUploadedFile('x.png', b'not an image', 'image/png')
             self.assertContains(self.client.post(url, {**data, 'picture': bad}), 'Upload a valid image')
-        self.assertContains(self.client.post(url, {**data, 'batch': 99}), 'between 1950 and 2100')
         self.assertEqual(self.client.get(reverse('profile-edit', args=[self.elias.pk])).status_code, 403)
 
     def test_account_pages_outside_the_menus(self):
@@ -174,6 +172,13 @@ class LynkTests(TestCase):
 
     def test_stylesheet_address_changes_with_the_file(self):
         self.assertRegex(self.client.get('/').content.decode(), r'/static/style\.css\?v=\d+')
+
+    def test_reseeding_keeps_real_accounts(self):
+        real = User.objects.create_user('real', 'real@mail.test', 'x')
+        Post.objects.create(author=real, body='mine')
+        call_command('seed_demo', reset=True, stdout=StringIO())
+        self.assertTrue(Post.objects.filter(author=real, body='mine').exists())
+        self.assertEqual(User.objects.filter(username='mira').count(), 1)
 
     def test_missing_pages_are_404(self):
         for name in ['post-info', 'profile', 'followers']:

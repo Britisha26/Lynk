@@ -8,44 +8,44 @@ from django.utils import timezone
 
 from social.models import Comment, Post
 
-# For the made-up members below, on a local machine only.
+# For the made-up people below, on a local machine only.
 DEMO_PASSWORD = 'lynk-demo-2026'
 
-# username, name, class, works at, previously at, country, birthday, bio
-MEMBERS = [
-    ('mira', 'Mira Okonjo', 2012, 'Fernway Systems', 'Quillstone Labs', 'NG', (1990, 4, 12), 'Product lead. Started in testing and never stopped breaking things.'),
-    ('elias', 'Elias Varga', 2016, 'Tidemark Robotics', '', 'PT', (1994, 11, 3), 'I build robot arms that are gentle with fruit.'),
-    ('dalia', 'Dr. Dalia Renn', 1998, 'Harrow Lane Institute', 'Coppergate Materials', 'DE', (1976, 2, 27), 'Professor of materials science. Office hours never really end.'),
-    ('arjo', 'Arjo Kessel', 2019, 'Bluebarn Energy', '', 'NL', (1997, 7, 19), 'Wind farm planning by day, sourdough by night.'),
-    ('tamsin', 'Tamsin Brook', 2015, 'Marrowby Studio', 'Pinecone Press', 'GB', (1993, 9, 8), 'Illustrator and occasional teacher.'),
-    ('nilo', 'Nilo Santacruz', 2020, 'Lanternfish Games', '', 'PH', (1998, 1, 30), 'Gameplay programmer. Ask me about frame timing.'),
-    ('ines', 'Ines Halvorsen', 2008, 'Northpier Health', 'Oakwell Clinic Group', 'NO', (1986, 6, 14), 'Runs a data team that helps hospitals plan staffing.'),
-    ('kavi', 'Kavi Dorrance', 2022, 'Peppermill Analytics', '', 'IN', (2000, 12, 5), 'Two years into my first job and full of questions.'),
+# username, name, days since joining, works at, previously at, country, birthday, bio
+PEOPLE = [
+    ('mira', 'Mira Okonjo', 640, 'Fernway Systems', 'Quillstone Labs', 'NG', (1990, 4, 12), 'I will travel an hour for good pepper soup. Ask me where.'),
+    ('elias', 'Elias Varga', 580, 'Tidemark Robotics', '', 'PT', (1994, 11, 3), 'I build small robots and film them falling over.'),
+    ('dalia', 'Dalia Renn', 510, 'Harrow Lane Books', 'Coppergate Library', 'DE', (1976, 2, 27), 'Night trains, long books, window seats.'),
+    ('arjo', 'Arjo Kessel', 430, 'Bluebarn Energy', '', 'NL', (1997, 7, 19), 'Sourdough, bikes and weather complaints.'),
+    ('tamsin', 'Tamsin Brook', 390, 'Marrowby Studio', 'Pinecone Press', 'GB', (1993, 9, 8), 'I draw birds. Sometimes the birds wear hats.'),
+    ('nilo', 'Nilo Santacruz', 300, 'Lanternfish Games', '', 'PH', (1998, 1, 30), 'Making tiny games after midnight.'),
+    ('ines', 'Ines Halvorsen', 220, 'Northpier Health', 'Oakwell Clinic Group', 'NO', (1986, 6, 14), 'Cold water swimmer. The soup afterwards is the point.'),
+    ('kavi', 'Kavi Dorrance', 95, 'Peppermill Records', '', 'IN', (2000, 12, 5), 'One new album every Friday. No skipping.'),
 ]
 
 # author, days ago, text, liked by, disliked by, [(comment author, text, liked by)]
 POSTS = [
-    ('kavi', 0.1, 'I have my first performance review next week. What do you wish you had known before yours?', 'mira ines tamsin', '', [
-        ('mira', 'Bring your own list of what you shipped. Nobody remembers February.', 'kavi ines elias'),
-        ('ines', 'Ask what “great” looks like for the next six months, and write down the answer.', 'kavi')]),
-    ('elias', 0.6, 'Tidemark Robotics is hiring two controls engineers in Lisbon. Junior is fine if you like hardware. Reply here and I will tell you what the work is really like.', 'arjo nilo kavi mira', '', [
-        ('nilo', 'Would you consider someone coming from game physics?', 'elias')]),
-    ('dalia', 1.2, 'I am updating the second-year lab course. Graduates: which experiment taught you the most, and which one was a waste of an afternoon?', 'elias ines tamsin arjo', '', [
-        ('elias', 'The tensile testing one. I still think about it when a gripper fails.', 'dalia'),
-        ('arjo', 'Waste of an afternoon: copying the same graph by hand three times.', 'elias kavi')]),
-    ('tamsin', 2, 'Finished a picture book about a lighthouse that is afraid of the dark. It took fourteen months and one very patient editor.', 'mira dalia ines nilo kavi elias', '', [
-        ('dalia', 'My niece needs this immediately.', 'tamsin')]),
-    ('arjo', 3.1, 'Unpopular opinion: open-plan offices are fine if everyone gets two library days a week.', 'tamsin', 'mira nilo ines', [
-        ('nilo', 'Counterpoint: five library days.', 'mira ines tamsin')]),
-    ('nilo', 4.5, 'Our small game reached ten thousand players this weekend. We fixed the save bug at 3 a.m. and nobody noticed, which is the best outcome.', 'elias kavi tamsin arjo', '', []),
-    ('ines', 6, 'Moving from engineer to manager: the hardest part was accepting that a day of conversations counts as work.', 'mira dalia kavi', '', [
-        ('mira', 'It took me a year to stop opening the code editor out of guilt.', 'ines')]),
-    ('mira', 7.3, 'Is anyone from the class of 2012 around in Lagos this month? I would like to get a dinner going.', 'dalia', '', []),
-    ('kavi', 9, 'I wrote my first useful SQL window function today. I understand the hype now.', 'ines nilo', '', []),
-    ('elias', 11, 'If you are moving to Portugal, start the paperwork earlier than you think. Then start it a month before that.', 'arjo tamsin', '', []),
-    ('dalia', 14, 'Reading recommendations for a long train journey? No materials science, please. I am on holiday.', 'tamsin ines', '', [
+    ('kavi', 0.1, 'Friday album time. I need something I have never heard before. Any genre, no greatest hits.', 'mira ines tamsin', '', [
+        ('mira', 'Anything with a talking drum on it. Start loud.', 'kavi ines elias'),
+        ('ines', 'Norwegian folk recorded in an empty water tank. I am serious.', 'kavi')]),
+    ('elias', 0.6, 'The robot can now climb stairs. It cannot come back down. We live with the choices we make.', 'arjo nilo kavi mira', '', [
+        ('nilo', 'That is not a bug, that is an upstairs robot.', 'elias')]),
+    ('dalia', 1.2, 'Eleven hours on a night train, one book finished, one stranger who shared their plums with me. A very good day.', 'elias ines tamsin arjo', '', [
+        ('elias', 'What was the book?', 'dalia'),
+        ('arjo', 'What kind of plums?', 'elias kavi')]),
+    ('tamsin', 2, 'Drew a heron in a raincoat this morning. He looks like he is late for a meeting he did not want to go to.', 'mira dalia ines nilo kavi elias', '', [
+        ('dalia', 'I have worked with this heron.', 'tamsin')]),
+    ('arjo', 3.1, 'Unpopular opinion: cold pizza is better than hot pizza.', 'tamsin', 'mira nilo ines', [
+        ('nilo', 'I am telling everyone you said this.', 'mira ines tamsin')]),
+    ('nilo', 4.5, 'My tiny game about a lost sock reached ten thousand players this weekend. The sock is still lost.', 'elias kavi tamsin arjo', '', []),
+    ('ines', 6, 'Water was four degrees this morning. I made a sound I have never made before. Going again tomorrow.', 'mira dalia kavi', '', [
+        ('mira', 'I got cold reading this.', 'ines')]),
+    ('mira', 7.3, 'Is anyone around in Lagos this weekend? I want to try the new place by the market and I refuse to order only one thing.', 'dalia', '', []),
+    ('kavi', 9, 'Found a box of cassettes at a flea market. Side A is jazz. Side B is somebody practising the same song for forty minutes. I love them.', 'ines nilo', '', []),
+    ('elias', 11, 'Best place in Lisbon to watch the sunset? Wrong answers are also welcome.', 'arjo tamsin', '', []),
+    ('dalia', 14, 'Looking for a book for a long journey. No detectives, please. I need a rest from detectives.', 'tamsin ines', '', [
         ('tamsin', 'Anything with a map printed inside the cover.', 'dalia arjo')]),
-    ('tamsin', 18, 'I am running a free online sketching hour on Thursday evening. Bring a pencil and low expectations.', 'kavi dalia mira', '', []),
+    ('tamsin', 18, 'Free online sketching hour on Thursday evening. Bring a pencil and low expectations.', 'kavi dalia mira', '', []),
 ]
 
 FOLLOWS = {
@@ -56,11 +56,11 @@ FOLLOWS = {
 
 
 class Command(BaseCommand):
-    help = 'Fill a local database with made-up members, posts and comments.'
+    help = 'Fill a local database with made-up people, posts and comments.'
 
     def add_arguments(self, parser):
         parser.add_argument('--reset', action='store_true',
-                            help='first delete ALL posts and comments, and every account that is not a superuser')
+                            help='first delete the made-up people below, with their posts and comments; other accounts are kept')
 
     @transaction.atomic
     def handle(self, *args, reset, **options):
@@ -68,17 +68,17 @@ class Command(BaseCommand):
             raise CommandError('Refusing to run with DEBUG off: the demo password is public.')
         User = get_user_model()
         if reset:
-            Post.objects.all().delete()
-            User.objects.filter(is_superuser=False).delete()
-        if User.objects.filter(username__in=[m[0] for m in MEMBERS]).exists():
-            raise CommandError('Some demo members already exist. Use --reset to start over.')
+            User.objects.filter(username__in=[p[0] for p in PEOPLE], email__endswith='@example.com').delete()
+        if User.objects.filter(username__in=[p[0] for p in PEOPLE]).exists():
+            raise CommandError('Some of the demo people already exist. Use --reset to start over.')
 
         users = {}
-        for username, name, batch, now, before, country, birthday, bio in MEMBERS:
-            user = User.objects.create_user(username, f'{username}@example.com', DEMO_PASSWORD)
+        for username, name, days, works, before, country, birthday, bio in PEOPLE:
+            user = User.objects.create_user(username, f'{username}@example.com', DEMO_PASSWORD,
+                                            date_joined=timezone.now() - timedelta(days=days))
             profile = user.profile
-            profile.name, profile.batch, profile.bio = name, batch, bio
-            profile.currentlyworking, profile.prevworked = now, before
+            profile.name, profile.bio = name, bio
+            profile.currentlyworking, profile.prevworked = works, before
             profile.location, profile.birthday = country, date(*birthday)
             profile.save()
             users[username] = user
@@ -100,4 +100,4 @@ class Command(BaseCommand):
                 comment = Comment.objects.create(
                     post=post, author=users[commenter], comment=text, created_on=posted + timedelta(minutes=25 * i))
                 comment.comment_likes.set(named(comment_likes))
-        self.stdout.write(self.style.SUCCESS(f'Added {len(MEMBERS)} members and {len(POSTS)} posts.'))
+        self.stdout.write(self.style.SUCCESS(f'Added {len(PEOPLE)} people and {len(POSTS)} posts.'))

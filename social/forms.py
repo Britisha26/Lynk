@@ -32,20 +32,18 @@ class CommentForm(forms.ModelForm):
 class ProfileForm(forms.ModelForm):
     class Meta:
         model = UserProfile
-        fields = ['picture', 'name', 'bio', 'batch', 'currentlyworking', 'prevworked', 'location', 'birthday']
+        fields = ['picture', 'name', 'bio', 'currentlyworking', 'prevworked', 'location', 'birthday']
         labels = {
             'picture': 'Photo',
             'name': 'Full name',
             'bio': 'About you',
-            'batch': 'Graduation year',
             'currentlyworking': 'Works at',
             'prevworked': 'Previously at',
             'location': 'Country',
         }
         help_texts = {
             'picture': f'JPG, PNG or WebP, up to {MAX_PHOTO_MB} MB.',
-            'batch': '',
-            'birthday': 'Other members see the day and month, not the year.',
+            'birthday': 'Other people see the day and month, not the year.',
         }
         widgets = {
             'picture': forms.FileInput(attrs={'accept': 'image/*'}),
@@ -60,17 +58,10 @@ class ProfileForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields['batch'].widget.attrs.update(min=1950, max=2100)
         if not self.instance.photo_url:
             del self.fields['remove_photo']
         else:
             self.order_fields(['picture', 'remove_photo'])
-
-    def clean_batch(self):
-        batch = self.cleaned_data['batch']
-        if batch is not None and not 1950 <= batch <= 2100:
-            raise ValidationError('Enter a year between 1950 and 2100.')
-        return batch
 
     def clean_picture(self):
         picture = self.cleaned_data.get('picture')

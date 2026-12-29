@@ -47,10 +47,10 @@
             <p class="profile_info_asked">Previously Worked At:</p>
             <p class="profile_info_given">{{ profile.prevworked }}</p>
         </div>{% endif %}
-        {% if profile.batch %}<div class="profile_div">
-            <p class="profile_info_asked">Batch:</p>
-            <p class="profile_info_given"><a href="{% url 'profile-search' %}?query={{ profile.batch|stringformat:'d' }}">{{ profile.batch|stringformat:'d' }}</a></p>
-        </div>{% endif %}
+        <div class="profile_div">
+            <p class="profile_info_asked">Joined:</p>
+            <p class="profile_info_given">{{ profile.user.date_joined|date:'F Y' }}</p>
+        </div>
         {% if profile.bio %}<div class="profile_div">
             <p class="profile_info_asked">About:</p>
             <p class="profile_info_given">{{ profile.bio|linebreaksbr }}</p>

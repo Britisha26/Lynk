@@ -5,7 +5,7 @@
 </div>
 
 <div class="div-addpost_line">
-    <p class="addpost_line">add your post</p>
+    <p class="addpost_line">what's on your mind?</p>
 </div>
 
 <div class="div-postform">
@@ -20,7 +20,7 @@
 <p class="feed-switch"><a href="{% url 'feed-page' %}">Lynk Feed</a></p>
 
 {% for post in page_obj %}{% include 'includes/post.html' %}{% empty %}
-<p class="empty">Nothing here yet. <a href="{% url 'profile-search' %}">Find members to follow</a> and their posts will show up here.</p>
+<p class="empty">Nothing here yet. <a href="{% url 'profile-search' %}">Find people to follow</a> and their posts will show up here.</p>
 {% endfor %}
 {% include 'includes/pagination.html' %}
 {% endblock content %}

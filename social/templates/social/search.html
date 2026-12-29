@@ -14,13 +14,13 @@
                 <a href="{% url 'profile' p.pk %}" class="postauthor"><strong>@{{ p.user }}</strong></a>
                 <p>{{ p.display_name }}</p>
                 {% if p.currentlyworking %}<p>{{ p.currentlyworking }}</p>{% endif %}
-                <p class="postdate">{{ p.location.name }}{% if p.batch %}, batch of {{ p.batch|stringformat:'d' }}{% endif %}</p>
+                <p class="postdate">{{ p.location.name }}</p>
                 <p class="postdate">Followers: {{ p.follower_count }}</p>
             </div>
         </div>
     </div>
     {% empty %}
-    <p class="empty">{{ empty }}{% if query %} <a href="{% url 'profile-search' %}">Show all members</a>{% endif %}</p>
+    <p class="empty">{{ empty }}{% if query %} <a href="{% url 'profile-search' %}">Show everyone</a>{% endif %}</p>
     {% endfor %}
 </div>
 {% include 'includes/pagination.html' %}
