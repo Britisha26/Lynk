@@ -244,7 +244,7 @@ main a.react:not(.btn) {
 }
 
 .logo {
-    width: 76px;
+    width: 56px;
     height: auto;
     display: block;
 }
@@ -704,7 +704,7 @@ main a.react:not(.btn) {
         columns: 1;
     }
     .logo {
-        width: 70px;
+        width: 48px;
     }
     .navbar_title {
         font-size: 2.2rem;
