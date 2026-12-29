@@ -661,6 +661,25 @@ main a.react:not(.btn) {
     font-size: 1.5rem;
 }
 
+/* Text after a form is a separate thought, so it gets a clear gap from the button. */
+.account-page form + p {
+    margin-top: var(--s24);
+}
+
+.account-page .postbody {
+    margin-bottom: var(--s24);
+}
+
+.account-page h6 {
+    margin-bottom: var(--s24);
+    line-height: 1.5;
+}
+
+/* The card's own padding is the bottom gap; don't add a paragraph's margin to it. */
+.account-page > :last-child {
+    margin-bottom: 0;
+}
+
 .account-page label {
     margin-bottom: var(--s4);
 }
