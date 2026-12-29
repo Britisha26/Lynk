@@ -1,9 +1,9 @@
 {% extends 'landing/base.html' %} {% block content %}
 
 <div class="intro">
-    <h1>Welcome to The Lynk</h1>
+    <h1>Welcome to Lynk</h1>
     <p class="lead">This is a social media platform where alumni and even professors can engage with each other and enhance our community</p>
-    <div class="d-flex flex-wrap justify-content-center gap-3">
+    <div class="d-flex flex-wrap justify-content-center gap-4">
         {% if user.is_authenticated %}
         <a href="{% url 'feed-page' %}" class="btn b1">View Posts</a>
         <a href="{% url 'profile' user.profile.pk %}" class="btn b1">Your Profile</a>
@@ -15,9 +15,9 @@
     </div>
 </div>
 
-<div class="row g-4 purposes">
-    <div class="col-md-6"><p><i class="fas fa-book-open" aria-hidden="true"></i>Alumni can impart knowledge with educational posts, thereby enriching our community</p></div>
-    <div class="col-md-6"><p><i class="fas fa-user-friends" aria-hidden="true"></i>It gives alumni a podium and a chance to reconnect with their peers and mentors</p></div>
+<div class="purposes">
+    <p><i class="fas fa-book-open" aria-hidden="true"></i>Alumni can impart knowledge with educational posts, thereby enriching our community</p>
+    <p><i class="fas fa-user-friends" aria-hidden="true"></i>It gives alumni a podium and a chance to reconnect with their peers and mentors</p>
 </div>
 
 <section class="noted">

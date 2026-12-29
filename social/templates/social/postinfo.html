@@ -1,6 +1,6 @@
 {% extends 'landing/base.html' %} {% load crispy_forms_tags humanize %} {% block head_title %}Post by {{ post.author }}{% endblock %} {% block main_class %}feed{% endblock %} {% block content %}
 
-<p><a href="{% url 'feed-page' %}">Back to Feed</a></p>
+<p class="back"><a href="{% url 'feed-page' %}">Back to Feed</a></p>
 
 {% include 'includes/post.html' with alone=True %}
 

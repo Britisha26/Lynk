@@ -17,7 +17,7 @@
     </form>
 </div>
 
-<p class="text-center"><a href="{% url 'feed-page' %}">Lynk Feed</a></p>
+<p class="feed-switch"><a href="{% url 'feed-page' %}">Lynk Feed</a></p>
 
 {% for post in page_obj %}{% include 'includes/post.html' %}{% empty %}
 <p class="empty">Nothing here yet. <a href="{% url 'profile-search' %}">Find members to follow</a> and their posts will show up here.</p>

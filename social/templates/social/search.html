@@ -1,11 +1,11 @@
 {% extends 'landing/base.html' %} {% block head_title %}{{ title }}{% endblock %} {% block content %}
-<p>{% if profile %}<a href="{% url 'profile' profile.pk %}">Back to Profile</a>{% else %}<a href="{% url 'feed-page' %}">Back to Feed</a>{% endif %}</p>
+<p class="back">{% if profile %}<a href="{% url 'profile' profile.pk %}">Back to Profile</a>{% else %}<a href="{% url 'feed-page' %}">Back to Feed</a>{% endif %}</p>
 
 <div class="div-feed_heading">
     <h1>{{ title }}</h1>
 </div>
 
-<div class="row g-3">
+<div class="row g-4">
     {% for p in page_obj %}
     <div class="col-lg-4 col-md-6">
         <div class="member-card">

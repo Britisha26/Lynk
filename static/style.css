@@ -1,4 +1,16 @@
+/*
+ * Spacing: every gap uses one of these steps (multiples of 8px, plus 4px for tiny gaps).
+ * Things that belong together sit closer than things that don't:
+ *   inside a group 4-16, between groups in a card 24, between cards 24, between sections 48-64.
+ */
 :root {
+    --s4: 0.25rem;
+    --s8: 0.5rem;
+    --s16: 1rem;
+    --s24: 1.5rem;
+    --s32: 2rem;
+    --s48: 3rem;
+    --s64: 4rem;
     --lynk-gradient: linear-gradient(-54deg, purple, rgb(9, 0, 135));
     --lynk-line: #e4d8ea;
 }
@@ -13,8 +25,8 @@ body {
 
 main {
     flex: 1;
-    padding-top: 2rem;
-    padding-bottom: 4rem;
+    padding-top: var(--s32);
+    padding-bottom: var(--s64);
 }
 
 h1,
@@ -87,9 +99,9 @@ main a:not(.btn) {
 }
 
 .post-card {
-    padding: 1.25rem;
-    margin-bottom: 1rem;
     transition: box-shadow 0.3s;
+    padding: var(--s24);
+    margin-bottom: var(--s24);
 }
 
 .post-card:hover {
@@ -109,15 +121,16 @@ main a.postauthor:not(.btn):hover {
 .postdate {
     color: #6b6472;
     font-size: small;
-    padding-left: 5px;
     font-style: italic;
+    padding-left: var(--s4);
 }
 
 .postbody {
-    margin: 0.9rem 0;
     color: rgb(62, 60, 60);
     font-size: 1.1rem;
     overflow-wrap: anywhere;
+    margin: var(--s16) 0 var(--s8);
+    line-height: 1.5;
 }
 
 .postbody p:last-child {
@@ -126,12 +139,14 @@ main a.postauthor:not(.btn):hover {
 
 .react {
     display: inline-block;
-    padding: 5px 12px;
     border: none;
     border-radius: 12px;
     background: transparent;
     color: #55505c;
     text-decoration: none;
+    padding: var(--s8);
+    margin-right: var(--s16);
+    line-height: 1;
 }
 
 main a.react:not(.btn) {
@@ -142,6 +157,16 @@ main a.react:not(.btn) {
     background: #f4ebf7;
 }
 
+/* The icon, not its invisible padding, lines up with the text above. */
+.post-card .d-flex.flex-row,
+.comment .d-flex.flex-row {
+    margin-left: calc(-1 * var(--s8));
+}
+
+.react i {
+    margin-right: var(--s4);
+}
+
 .react.on {
     color: purple;
     font-weight: 500;
@@ -150,52 +175,53 @@ main a.react:not(.btn) {
 .own-links {
     margin-left: auto;
     display: flex;
-    gap: 1rem;
+    gap: var(--s16);
 }
 
 .empty {
     text-align: center;
     color: #55505c;
-    padding: 2rem 0;
+    padding: var(--s32) 0;
 }
 
 .pages {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 1rem;
-    margin: 1.5rem 0;
+    gap: var(--s16);
+    margin: var(--s32) 0 0;
 }
 
 
 /*Member photos*/
 
 .avatar {
-    width: 44px;
-    height: 44px;
     flex: none;
     display: grid;
     place-items: center;
-    margin-right: 0.7rem;
     border-radius: 50%;
     object-fit: cover;
     background: var(--lynk-gradient);
     color: white;
     font-weight: 500;
+    width: 40px;
+    height: 40px;
+    margin-right: var(--s16);
 }
 
 .avatar.small {
-    width: 34px;
-    height: 34px;
     font-size: 0.8rem;
+    width: 32px;
+    height: 32px;
+    margin-right: var(--s8);
 }
 
 .avatar.large {
-    width: 110px;
-    height: 110px;
     margin: 0 auto;
     font-size: 2.4rem;
     border: 4px solid plum;
+    width: 112px;
+    height: 112px;
 }
 
 .avatar.c1 { background: linear-gradient(-54deg, #b0307f, purple); }
@@ -213,15 +239,13 @@ main a.react:not(.btn) {
 }
 
 .div-navbar {
-    padding: 2rem max(1.5rem, calc((100vw - 1140px) / 2));
     background: var(--lynk-gradient);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    padding: var(--s16) 0;
 }
 
 .logo {
-    width: 110px;
+    width: 76px;
+    display: block;
 }
 
 .navbar_title {
@@ -229,8 +253,8 @@ main a.react:not(.btn) {
     animation: navbar_title 8s infinite alternate-reverse;
     color: whitesmoke;
     font-family: Playball, cursive;
-    font-size: 3rem;
-    line-height: 1.2;
+    font-size: 2.5rem;
+    line-height: 1;
 }
 
 @keyframes navbar_title {
@@ -258,6 +282,23 @@ main a.react:not(.btn) {
 .lynk-nav {
     background: white;
     border-bottom: 1px solid var(--lynk-line);
+    padding: var(--s8) 0;
+}
+
+.div-navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Bootstrap pads links and nested containers; cancel it so the logo, menu and page share one left edge. */
+.lynk-nav > .container {
+    padding: 0 12px;
+}
+
+.lynk-nav .navbar-nav {
+    gap: var(--s8);
+    margin-left: calc(-1 * var(--s8));
 }
 
 .lynk-nav .nav-link:hover {
@@ -271,8 +312,8 @@ main a.react:not(.btn) {
 .btn-search {
     border: none;
     background-color: transparent;
-    padding: 0 0.9rem;
     color: purple;
+    padding: 0 var(--s16);
 }
 
 .account-toggle {
@@ -280,11 +321,11 @@ main a.react:not(.btn) {
     align-items: center;
     border: none;
     background: transparent;
-    padding: 0 0 0 1rem;
+    padding: 0 0 0 var(--s8);
 }
 
 .account-toggle .avatar {
-    margin-right: 0.2rem;
+    margin-right: var(--s4);
 }
 
 .dropdown-item:active {
@@ -297,11 +338,11 @@ main a.react:not(.btn) {
 }
 
 .footer {
-    padding: 1.5rem;
     background: var(--lynk-gradient);
     color: whitesmoke;
     text-align: center;
     font-size: 0.9rem;
+    padding: var(--s24) var(--s16);
 }
 
 
@@ -309,56 +350,67 @@ main a.react:not(.btn) {
 
 .intro {
     text-align: center;
-    padding: 2rem 0 3.5rem;
+    padding: var(--s32) 0 var(--s48);
 }
 
 .intro h1 {
-    font-size: clamp(2.4rem, 6vw, 4rem);
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    margin: 0 0 var(--s16);
 }
 
 .intro .lead {
     max-width: 38rem;
-    margin: 0 auto 1.75rem;
+    margin: 0 auto var(--s32);
+    line-height: 1.5;
+}
+
+.purposes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--s24) var(--s48);
 }
 
 .purposes p {
     display: flex;
     align-items: center;
-    gap: 1.25rem;
-    height: 100%;
     margin: 0;
-    font-size: 1.15rem;
+    gap: var(--s16);
+    font-size: 1.125rem;
+    line-height: 1.5;
 }
 
 .purposes i {
-    width: 2.5rem;
     color: purple;
     font-size: 1.8rem;
     text-align: center;
+    width: 2.5rem;
+    flex: none;
 }
 
 .noted {
-    margin: 3.5rem 0;
-    padding: 2.5rem;
     border-radius: 15px;
     background: var(--lynk-gradient);
     color: whitesmoke;
+    margin: var(--s48) 0;
+    padding: var(--s32);
 }
 
 .noted h3 {
     color: white;
     margin-bottom: 1.5rem;
+    margin: 0 0 var(--s16);
 }
 
 .noted ol {
     columns: 2;
-    column-gap: 3rem;
     margin: 0;
+    column-gap: var(--s48);
+    padding-left: var(--s24);
 }
 
 .noted li {
     break-inside: avoid;
-    padding: 0.4rem 0 0.4rem 0.4rem;
+    padding: var(--s8) 0 var(--s8) var(--s8);
 }
 
 .noted b {
@@ -368,17 +420,23 @@ main a.react:not(.btn) {
 }
 
 .testimonials {
-    max-width: 46rem;
-    margin: 0 auto;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: var(--s24);
 }
 
 .testimonials figure {
-    margin: 0 0 2.5rem;
+    margin: 0;
+    padding: var(--s24);
+    background: white;
+    border: 1px solid var(--lynk-line);
+    border-radius: 15px;
 }
 
 .testimonials h5 {
-    margin: 0;
     color: navy;
+    margin: 0 0 var(--s4);
 }
 
 .testimonials .postdate {
@@ -386,24 +444,25 @@ main a.react:not(.btn) {
 }
 
 .testimonials blockquote {
-    margin: 0.75rem 0 0;
-    font-size: 1.1rem;
-    line-height: 1.65;
+    margin: var(--s16) 0 0;
+    font-size: 1rem;
+    line-height: 1.6;
 }
 
 
 /*profile.html*/
 
 .profile_card {
-    padding: 2rem;
-    margin-bottom: 1.5rem;
     text-align: center;
+    padding: var(--s32);
+    margin-bottom: var(--s24);
 }
 
 .profile_username {
-    margin: 1rem 0 0.25rem;
-    font-size: 2.6rem;
     overflow-wrap: anywhere;
+    margin: var(--s16) 0 var(--s8);
+    font-size: 2.5rem;
+    line-height: 1.2;
 }
 
 .profile_username a {
@@ -411,20 +470,20 @@ main a.react:not(.btn) {
 }
 
 .followers a {
-    margin: 0 0.75rem;
+    margin: 0 var(--s8);
 }
 
 .profile_info {
-    margin-top: 1.75rem;
     text-align: left;
+    margin-top: var(--s32);
 }
 
 .profile_div {
     display: grid;
-    grid-template-columns: 12rem 1fr;
-    gap: 1rem;
-    padding: 0.6rem 0;
     border-top: 1px solid var(--lynk-line);
+    gap: var(--s16);
+    padding: var(--s16) 0;
+    grid-template-columns: 11rem 1fr;
 }
 
 .profile_div p {
@@ -442,7 +501,7 @@ main a.react:not(.btn) {
 .member-card {
     display: flex;
     height: 100%;
-    padding: 1.25rem;
+    padding: var(--s24);
 }
 
 .member-card p {
@@ -468,7 +527,7 @@ main a.react:not(.btn) {
 }
 
 .form-group {
-    margin-bottom: 1rem;
+    margin-bottom: var(--s24);
 }
 
 .invalid-feedback {
@@ -489,7 +548,7 @@ main a.react:not(.btn) {
 
 .div-feed_heading {
     text-align: center;
-    margin-bottom: 1.5rem;
+    margin-bottom: var(--s24);
 }
 
 .div-addpost_line {
@@ -498,15 +557,15 @@ main a.react:not(.btn) {
 
 .addpost_line {
     color: #6b6472;
-    font-size: 1.5rem;
     font-weight: 300;
-    margin-bottom: 0.75rem;
+    font-size: 1.25rem;
+    margin-bottom: var(--s16);
 }
 
 .div-submit_postform {
     display: flex;
     justify-content: center;
-    margin: 1.5rem 0 2rem;
+    margin: 0;
 }
 
 .btn-submit_postform {
@@ -515,22 +574,46 @@ main a.react:not(.btn) {
 
 .suggestions {
     display: grid;
-    gap: 1rem;
-    padding: 1.25rem;
-    margin-top: 2rem;
+    gap: var(--s16);
+    padding: var(--s24);
+    margin-top: var(--s48);
+}
+
+
+/* A wide gap ends the composer; a narrow one ties the link to the posts below it. */
+.feed-switch {
+    margin: var(--s48) 0 var(--s16);
+    text-align: center;
+}
+
+.back {
+    margin: 0 0 var(--s16);
+}
+
+.suggestions h5,
+#comments h5 {
+    margin: 0;
+}
+
+#comments h5 {
+    margin-bottom: var(--s16);
+}
+
+.suggestions .avatar + p {
+    line-height: 1.4;
 }
 
 
 /*postinfo.html*/
 
 .comment-form {
-    padding: 1.25rem;
-    margin-bottom: 2rem;
+    padding: var(--s24);
+    margin-bottom: var(--s48);
 }
 
 .comment {
-    padding: 1rem 0;
     border-top: 1px solid var(--lynk-line);
+    padding: var(--s24) 0;
 }
 
 .comment:target {
@@ -539,7 +622,7 @@ main a.react:not(.btn) {
 
 .comment .postbody {
     font-size: 1rem;
-    margin: 0.5rem 0;
+    margin: var(--s8) 0;
 }
 
 
@@ -547,16 +630,16 @@ main a.react:not(.btn) {
 
 .account-page {
     max-width: 36rem;
-    margin: 2.5rem auto;
-    padding: 2rem;
+    margin: var(--s48) auto var(--s64);
+    padding: var(--s32);
     flex: none;
 }
 
 .account-page .buttonHolder {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 1rem;
+    gap: var(--s16);
+    margin-top: var(--s16);
 }
 
 .account-page .verified,
@@ -567,34 +650,84 @@ main a.react:not(.btn) {
     font-size: small;
 }
 
+.account-page h1 {
+    margin: 0 0 var(--s16);
+    font-size: 2rem;
+}
+
+.account-page h2 {
+    margin: var(--s32) 0 var(--s16);
+    font-size: 1.5rem;
+}
+
+.account-page label {
+    margin-bottom: var(--s4);
+}
+
+.account-page .form-text {
+    display: block;
+    margin: var(--s4) 0 0;
+}
+
+.account-page .form-text ul {
+    margin: 0;
+    padding-left: var(--s24);
+}
+
 .footer {
     margin-top: auto;
 }
 
+@media (max-width: 991px) {
+    .lynk-nav .navbar-nav {
+        margin: var(--s16) 0;
+    }
+    .account-toggle {
+        padding: var(--s16) 0 var(--s8);
+    }
+}
+
 @media (max-width: 767px) {
+    main {
+        padding-top: var(--s24);
+        padding-bottom: var(--s48);
+    }
+    .intro {
+        padding: var(--s24) 0 var(--s32);
+    }
     .noted {
-        padding: 1.5rem;
+        margin: var(--s32) 0;
+        padding: var(--s24);
     }
     .noted ol {
         columns: 1;
     }
-    .div-navbar {
-        padding: 1.25rem;
-    }
     .logo {
-        width: 80px;
+        width: 70px;
     }
     .navbar_title {
         font-size: 2.2rem;
     }
+    .post-card,
+    .comment-form,
+    .member-card,
+    .suggestions {
+        padding: var(--s16);
+    }
+    .post-card {
+        margin-bottom: var(--s16);
+    }
+    .profile_card {
+        padding: var(--s24) var(--s16);
+    }
     .profile_div {
         grid-template-columns: 1fr;
-        gap: 0;
+        gap: var(--s4);
     }
     .account-page {
-        margin: 1rem;
         width: auto;
-        padding: 1.25rem;
+        margin: var(--s16) 12px var(--s32);
+        padding: var(--s24) var(--s16);
     }
 }
 

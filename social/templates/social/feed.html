@@ -17,7 +17,7 @@
     </form>
 </div>
 
-<p class="text-center"><a href="{% url 'followers-feed' user.pk %}">Check out posts from those you follow</a></p>
+<p class="feed-switch"><a href="{% url 'followers-feed' user.pk %}">Check out posts from those you follow</a></p>
 
 {% for post in page_obj %}{% include 'includes/post.html' %}{% empty %}
 <p class="empty">No posts yet. Write the first one above.</p>

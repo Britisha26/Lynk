@@ -1,5 +1,5 @@
 {% extends 'landing/base.html' %} {% block head_title %}{{ profile.display_name }}{% endblock %} {% block main_class %}feed{% endblock %} {% block content %}
-<p><a href="{% url 'feed-page' %}">View Feed</a></p>
+<p class="back"><a href="{% url 'feed-page' %}">View Feed</a></p>
 <section class="profile_card">
     {% include 'includes/avatar.html' with member=profile size='large' %}
 
