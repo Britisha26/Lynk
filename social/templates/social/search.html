@@ -1,0 +1,19 @@
+{% extends 'landing/base.html' %} {% block content%}
+<div>
+    <a href="{% url 'feed-page' %}">Back to Feed</a> </div>
+<div>
+    {% for p in profile_list %}
+    <div>
+        <p>
+            <a href="{% url 'profile' p.pk %}" class="postauthor">
+                @{{ p.user }}
+            </a>
+        </p>
+        {% if p.location %}
+        <p>{{ p.location }}</p>
+        {% endif %}
+        <p>Followers: {{ p.followers.all.count }}</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock content%}

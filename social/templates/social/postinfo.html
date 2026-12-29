@@ -1,0 +1,53 @@
+{% extends 'landing/base.html' %} {% load crispy_forms_tags %} {% block content %}
+
+
+<div>
+    <a href="{% url 'feed-page' %}">Back to Feed</a>
+</div>
+
+<div class="row justify-content-center mt-3">
+    <div class="col-md-5 col-sm-12 border-bottom">
+
+        <p>
+            <a href="{% url 'profile' post.author.profile.pk %}" class='postauthor'> <strong>@{{ post.author }}</a></strong><span class='postdate'>  {{ post.created_on }} </span> {% if request.user == post.author %}
+                <a href="{% url 'post-edit' post.pk %}" style="color: #333;"><i class='far fa-edit'></i></a>
+                <a href="{% url 'post-delete' post.pk %}" style="color: #333;"><i class='fas fa-trash'></i></a> {% endif %}</p>
+
+        <p class='postbody'>{{ post.body }}</p>
+
+        <div class="d-flex flex-row">
+            <form method="POST" action="{% url 'like' post.pk %}">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.path }}">
+                <button style="background-color: transparent; border: none; box-shadow: none;" type="submit">
+                <i class="far fa-thumbs-up"> <span>{{ post.likes.all.count }}</span></i>
+            </button>
+            </form>
+
+            <form method="POST" action="{% url 'dislike' post.pk %}">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.path }}">
+                <button style="background-color: transparent; border: none; box-shadow: none;" type="submit">
+                <i class="far fa-thumbs-down"> <span>{{ post.dislikes.all.count }}</span></i>
+            </button>
+            </form>
+        </div>
+    </div>
+</div>
+</div>
+
+<div>
+    <form method="POST">
+        {% csrf_token %} {{ form | crispy }}
+        <div><input type="submit" id="b1" value='submit'></div>
+    </form>
+</div>
+{% for c in comments %}
+<div>
+    <p><strong><a href="{% url 'profile' c.author.profile.pk %}" class="postauthor"> @{{ c.author }}</a></strong> <span class="postdate">{{ c.created_on }}</span></p>
+    <p class="postbody">{{ c.comment }}</p>
+    {% if request.user == c.author %}
+    <a href="{% url 'comment-edit' post.pk c.pk %}" style="color: #333;"><i class='far fa-edit'></i></a>
+    <a href="{% url 'comment-delete' post.pk c.pk %}" style="color: #333;"><i class='fas fa-trash'></i></a> {% endif %}
+</div>
+{% endfor %} {% endblock content %}

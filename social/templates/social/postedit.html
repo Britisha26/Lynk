@@ -1,0 +1,17 @@
+{% extends 'landing/base.html' %} {% load crispy_forms_tags %} {% block content %}
+
+<div>
+    <a href="{% url 'post-info' object.pk %}"> Back to Post</a>
+</div>
+
+<div>
+    <h1>Edit your post here</h1>
+</div>
+
+<div>
+    <form method="POST">
+        {% csrf_token %} {{ form | crispy }}
+        <div><input type="submit" id="b1" value='submit'></div>
+    </form>
+</div>
+{% endblock content %}

@@ -1,0 +1,51 @@
+{% extends 'landing/base.html' %} {% load crispy_forms_tags %} {% block content %}
+
+<div class="div-feed_heading">
+    <h1>Lynk Feed</h1>
+</div>
+
+<div class="div-addpost_line">
+    <p class="addpost_line">add your post</p>
+</div>
+
+<div class="div-postform">
+    <form method="POST" style="width:62vh;">
+        {% csrf_token %} {{ form | crispy }}
+        <div class="div-submit_postform">
+            <input class='btn-submit_postform' type="submit" id="b1" value='Submit'>
+        </div>
+    </form>
+</div>
+
+<a href="{% url 'followers-feed' user.pk %}">
+    Check out your posts from those you follow
+</a> {% for post in post_list %}
+
+<div class="row justify-content-center mt-3">
+    <div class="col-md-3 col-sm-12 border-bottom">
+        <p><strong><a href="{% url 'profile' post.author.profile.pk %}" class='postauthor'>@{{ post.author }}</strong></a>
+            <span class='postdate'>{{ post.created_on }} </span></p>
+        <div class='position-relative'>
+            <p class='postbody'>{{ post.body }}</p>
+            <a href="{% url 'post-info' post.pk %}" class="stretched-link"></a>
+        </div>
+        <div class="d-flex flex-row">
+            <form method="POST" action="{% url 'like' post.pk %}">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.path }}">
+                <button style="background-color: transparent; border: none; box-shadow: none;" type="submit">
+                    <i class="far fa-thumbs-up"> <span>{{ post.likes.all.count }}</span></i>
+                </button>
+            </form>
+
+            <form method="POST" action="{% url 'dislike' post.pk %}">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.path }}">
+                <button style="background-color: transparent; border: none; box-shadow: none;" type="submit">
+                    <i class="far fa-thumbs-down"> <span>{{ post.dislikes.all.count }}</span></i>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endfor %} {% endblock content %}

@@ -1,0 +1,90 @@
+{% extends 'landing/base.html' %} {% block content %}
+
+
+<style>
+    .d {
+        width: 600px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 20px 10px 50px 150px;
+    }
+</style>
+
+<div style="margin:20px 10px 50px 130px;">
+    <h1>
+        Welcome to The Sathyabama Lynk
+    </h1>
+</div class='d'>
+
+<div class="d" style="margin-bottom:5px;">
+    <p>This is social media platform where Lynk and even Professors can engage with each other and enhance our community</p>
+</div>
+
+<div class='d'>
+    <p>Lynk can impart knowledge with educational posts thereby enriching our community</p>
+    <p>By giving the Lynk a podium and a chance to reconnect with their peers and mentors</p>
+</div class='d'>
+
+<div class='d'>
+    <h3>Some Noted Lynk include:</h3>
+</div class='d'>
+<div class='d'>
+    <ol>
+        <li>Mr. Narayanan L, Software Design Engineer, Microsoft Corporation</li>
+        <li>Mr. Peer Ahamed, COO, AL Safa International </li>
+        <li>Ms.Sri Vidya Viswanathan, VP, Bank of Newyork</li>
+        <li>Mr. Jay Chandan, Founder, KASS Capital</li>
+        <li>Mr. Visharl Arjun RG, IRTS Ministry of Railways</li>
+        <li>Mr. Edward Chavan, President, Peozzle Corporation</li>
+        <li>Mr. Atlee Kumar, Indian Film Director</li>
+        <li>Mr. Boopathy Rajendran, Senior Vice President, Vuram Technologies</li>
+        <li>Mr. Pradeep John, Tamil Nadu Weatherman</li>
+        <li>Dr. Keerthi Srinivas, Director, Bioprocess Development at BlueNalu, Inc.</li>
+    </ol>
+</div class='d'>
+<div class="d" style="margin:20px 10px 30px 150px;">
+    <h5>Mr.Godwin Gaspar, (1994-98, B.E- ECE) ,Regional Vice President,Salesforce, New Jersey, USA</h5>
+</div>
+<div class="d" style="margin:20px 10px 30px 150px;">
+    <p>
+        "There were ample opportunities given to culminate the culture of taking accountability, teamwork, equality, ability to build trust and relationships with diverse sets of people, enforcing punctuality and rigor on processes and being resilient learning
+        from failures. I certainly can attest to the tremendous learning from my college days that helped me greatly to shape up early days of my career. I am so grateful to have an opportunity to be part of this amazing Institution which helped me prosper
+        on both my professional and personal front "
+    </p>
+</div>
+
+<div class="d" style="margin:20px 10px 30px 150px;">
+    <h5>Ms. Anusha Narayan , (2011-15, BTech- IT), Deputy Manager - Employee Relations, Ashok Leyland
+    </h5>
+</div>
+<div class="d" style="margin:20px 10px 30px 150px;">
+    <p>
+        "Studying in Sathyabama was nothing short of a fanciful experience. The exposure in terms of extra-curricular activities was massive for anyone who was willing to go the extra mile. There was always support from the Professors and the Placement Head in
+        honing your areas of passion. The club activities along with the faculty coordinators and research work under their guidance gave us tremendous freedom to explore our strengths and paved way to expand our horizon. Various guest lecturers that
+        we had with prominent personalities from Corporate was another such avenue that helped us to understand the expectations of the industry. All these experiences - small yet vital have been core in developing my personality today. Cheers to Sathyabama
+        for a lifetime of wholesome experience!
+
+    </p>
+</div>
+
+<div class="d" style="margin:20px 10px 30px 150px;">
+    <h5>Mr. Boopathy Rajendran , (1991-1995, B.E - Mechanical) , Senior Vice President ,Vuram Technolgis</h5>
+</div>
+<div class="d" style="margin:20px 10px 30px 150px;">
+    <p>
+        Everything, I am today, in terms of Discipline, Mannerism, collaboration, communication and leadership skills are all, I learnt from my college time at Sathyabama. The 4 years I had spent there has been my best 4 years of learning ever. The support and
+        handholding at Sathyabama for its students has been tremendous and helps in taking the same characters while the students go and work or become entrepreneurs. The visibility and networking, the Sathyabama students have outside of college helps
+        everyone with their business, work, etc. I have been privileged to work with many Sathyabamaians on a day to day basis and I feel proud of it.
+    </p>
+</div>
+
+
+<div class='d' style="margin-left: 120px;">
+    <a href="{% url 'account_login' %}" class="btn" id="b1" style="margin-right: 25px;">Login</a>
+    <a href="{% url 'account_signup' %}" class="btn" id="b1" style="margin-right: 25px;">Register</a>
+    <a href="{% url 'feed-page' %}" class="btn" id="b1" style="margin-right: 25px;">View Posts</a>
+
+</div class='d'>
+
+{% endblock content %}

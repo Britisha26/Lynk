@@ -1,0 +1,21 @@
+{% extends 'landing/base.html' %} {% block content %}
+
+<div>
+    <h1>Delete your post</h1>
+</div>
+<div> <a href="{% url 'post-info' object.post.pk %}">Back to Post</a>
+</div>
+
+<div>
+    <p><strong><a href="{% url 'profile' comment.author.profile.pk %}" class="postauthor">@{{ comment.author }}</a></strong> <span class="postdate">{{ comment.created_on }}</span></p>
+    <p class="postbody">{{ comment.comment }}</p>
+</div>
+
+<div>
+    <form method="POST">
+        {% csrf_token %}
+        <h6>Are you sure you want to delete this comment?</h6>
+        <div><button type="submit" id="b1">Delete</button></div>
+    </form>
+</div>
+{% endblock content %}

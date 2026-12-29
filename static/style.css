@@ -1,0 +1,193 @@
+/*My default Button*/
+
+#b1 {
+    border: 0.123em plum solid;
+    padding: 8px 30px;
+    background: linear-gradient(-54deg, purple, rgb(3, 3, 160));
+    border-radius: 15px;
+    color: whitesmoke;
+    box-shadow: 3.5px 3.5px purple;
+    transition: 0.5s;
+}
+
+#b1:hover {
+    opacity: 0.84;
+}
+
+#b1:active {
+    box-shadow: -1px -1px blue;
+    transition: 0.5s;
+    background-color: blue;
+    color: gray;
+    opacity: 0.8;
+}
+
+
+/*Posts formatting*/
+
+.postauthor {
+    text-decoration: none;
+    color: navy;
+}
+
+.postauthor:hover {
+    color: purple
+}
+
+.postdate {
+    text-decoration: none;
+    color: gray;
+    font-weight: 450;
+    font-size: small;
+    padding-left: 5px;
+    font-style: italic;
+}
+
+.postbody {
+    text-decoration: none;
+    color: rgb(62, 60, 60);
+    font-family: 'Abril Fat-face';
+}
+
+
+/*navbar.html*/
+
+.body-navbar {
+    margin: 0;
+    overflow-x: hidden;
+}
+
+.div-navbar {
+    height: 25vh;
+    width: 100%;
+    background: linear-gradient(-54deg, purple, rgb(9, 0, 135));
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    top: 0;
+}
+
+.logo {
+    width: 328.550px;
+    position: relative;
+    top: 6.7vh;
+    left: 7.5vh;
+}
+
+.div-navbar_title {
+    display: grid;
+    margin-left: 85vh;
+    place-items: center;
+}
+
+.navbar_title {
+    text-decoration: none;
+    transition: 0.78s;
+    animation-name: navbar_title;
+    animation-duration: 8s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate-reverse;
+    font-family: playball;
+    font-size: 29.500px;
+    position: relative;
+    right: 17vh;
+}
+
+@keyframes navbar_title {
+    0% {
+        color: whitesmoke;
+    }
+    30% {
+        color: pink;
+    }
+    45% {
+        color: palevioletred;
+    }
+    70% {
+        color: rgb(125, 51, 194);
+    }
+    100% {
+        color: rgba(170, 78, 223, 0.975);
+    }
+}
+
+.navbar_title:hover {
+    text-decoration: underline;
+    transition: 1s;
+}
+
+.btn-search {
+    border: none;
+    background-color: transparent;
+    box-shadow: none;
+}
+
+
+/*profile.html*/
+
+.profile_info_asked {
+    display: inline;
+}
+
+.profile_info_given {
+    display: inline;
+}
+
+.profile_username {
+    font-family: 'Abril Fatface';
+    margin-top: 3vh;
+    font-size: 6vh;
+}
+
+
+/*forms.py - PostForm()*/
+
+.class-postform {
+    box-shadow: 6px 7px gray;
+}
+
+ ::placeholder {
+    font-weight: 100;
+    padding-left: 10px;
+}
+
+
+/*feed.html*/
+
+.div-feed_heading {
+    display: grid;
+    justify-content: center;
+    margin-bottom: 4.5vh;
+    font-family: 'Abril Fat-face'
+}
+
+.div-addpost_line {
+    display: flex;
+    justify-content: center;
+}
+
+.addpost_line {
+    color: gray;
+    font-size: 3.56vh;
+    font-weight: 300;
+}
+
+.div-postform {
+    display: flex;
+    justify-content: center;
+}
+
+.div-submit_postform {
+    display: flex;
+    justify-content: center;
+    margin-top: 3.5vh;
+    margin-bottom: 8vh;
+}
+
+.btn-submit_postform {
+    width: 26vh;
+}
+
+.btn-submit_postform:hover {
+    opacity: 0.4;
+}
